@@ -38,10 +38,15 @@ After we have the module with all the commit history in our new branch, make the
 
 `git mv coop_addons/<module> <module>`
 
-And the actual migration commits. Use this format as the commit message: `[MIG] Migration to 12.0: <module name>`
+And the actual migration commits. 
+Use this format as the commit message: `[MIG] Migration to 12.0: <module name>`
 
 You can use this task list as guide on things we need to keep an eye for during the migration: https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0#tasks-to-do-in-the-migration. Like the version bump to `12.0.1.0.0` or the fact that odoo now returns Python date/datetime objects instead of just strings for date/datetime fields.
 
 On top of this changes we'll also be checking for PEP8. So I recommend you install the appropiate extension to your IDE. Personally, I use SublimeText3 with SublimeLinter and SublimeLinter-pycodestyle extensions.
 
-As a result we should have a PR with the complete commit history of that module + your new migration commits.
+### PR
+
+As a result we should have a branch based on 12.0 with the complete commit history of the migrated module + your new migration commits.
+
+Create a PR to 12.0, so we can review. Automated tests will be run.
