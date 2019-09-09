@@ -8,7 +8,6 @@ To do this we use the OCA approach. We'll do something similar to what's describ
 ## Technical method to migrate a module from "9.0" to "12.0" branch
 
 * `$MODULE`: the name of the module you want to migrate
-* `$USER_ORG`: your GitHub login or organization name
 
 So, first we'll copy the commit history from the 9.0 branch to 12.0
 
