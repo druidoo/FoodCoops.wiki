@@ -41,6 +41,8 @@ After we have the module with all the commit history in our new branch, make the
 And the actual migration commits. 
 Use this format as the commit message: `[MIG] Migration to 12.0: <module name>`
 
+### Checklist
+
 You can use this task list as guide on things we need to keep an eye for during the migration: 
 
 https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-10.0#tasks-to-do-in-the-migration
@@ -51,6 +53,28 @@ Not every task applies in our case, but it might be good for you to read it.
 Here's a list of things taken from those lists, that apply for this project:
 
 - Bump module version to `12.0.1.0.0`
+
+- Make sure the manifest contains proper copyrights, licence and author information. Do not remove previous copyrights, but make sure Druidoo is there. And that it's cleanly structured:
+
+```py
+# Copyright (C) 2019-Today: La Louve (<https://cooplalouve.fr>)
+# Copyright (C) 2019-Today: Druidoo (<https://www.druidoo.io>)
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+{
+   'name': 'Point of Sale - Session Summary',
+   'version': '12.0.1.0.0',
+   'category': 'Point Of Sale',
+   'summary': 'Point of Sale - Total of transactions and Orders Quantity',
+   'author': 'Druidoo',
+   'website': 'https://www.druidoo.io',
+   'depends': [
+       'base',
+   ],
+   'data': [
+   ],
+   'installable': True,
+   'license': 'AGPL-3',
+```
 
 - Remove any possible migration script from previous version (located in folder `migration`, we probably don't have any)
 
@@ -111,6 +135,37 @@ You can also check Python 3 compatibility and conversions guide by Odoo: https:/
         - `report.html_container` > `web.html_container`.
         - `report.layout` > `web.report_layout`.
         - `report.minimal_layout` > `web.minimal_layout`.
+
+- Remove `group_ids` field in `ir.config_parameter` records, and read/write them with sudo() instead (https://github.com/odoo/odoo/commit/d0ca2d115e8b40308e1ff83bf9e7cc874762fbff).
+
+- If using widget `kanban_state_selection` in any view, change it to just `state_selection`.
+
+- If you create ir.cron in module setup you have to change:
+    - `model` (string) -> `model_id` (m2o to model)
+    - `function` (string) + `args` (string) -> `code` (eg: `model.cron_that_does_something()`)
+
+- `colors` attribute in `<tree>` tag has been replaced by `decoration-*` (warning, info, danger...) attributes (bootstrap codes) with the condition as value for each.
+
+- If you handle `dates` and `datetimes`, you might need to adapt your code now that Odoo returns always native Python objects, so no more `fields.Date`/`Datetime.from_string` is needed. For converting old style date/datetime strings to Python object, use `fields.Date.to_date` and `fields.Datetime.to_datetime` methods.
+
+- If you overwrite `create` method (in a new model or in an inherited one), look if you can apply decorator `@api.model_create_multi` for batch mode creation. See https://www.odoo.com/es_ES/slides/slide/let-s-create-records-faster-602 for more details.
+
+- If your model uses `_parent_store = True`, then you should remove `parent_left` and `parent_right` fields, and add a new one `parent_path = fields.Char(index=True)`. For providing full support when migrating, a post-migration script should be done calling `env['model_name']._parent_store_compute()` for filling this new field.
+
+- All `<label>` elements in views must have a `for=""` attribute.
+- All `<filter>` elements in search views must have a `name` attribute.
+- All `<button>` elements in a tree view should have a `string` attribute for accessibility.
+
+- Convert your SASS styles to SCSS (if any).
+
+- Related fields are now read only by default. If your code relies on the default contrary, you should add `readonly=False` in your field definition.
+
+- base module has reorganized all the model files to include everything inside `models` folder. If you import that files, you should change import path. You can automate most of these changes with these bash commands:
+
+```
+find . -type f -name '*.py' | xargs sed -i 's/from odoo.addons.base.res/from odoo.addons.base.models/g'
+find . -type f -name '*.py' | xargs sed -i 's/from http://odoo.addons.base.ir/from  odoo.addons.base.models/g'
+```
 
 - Update code to remove use of deprecated methods.
 
