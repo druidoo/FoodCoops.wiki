@@ -50,7 +50,7 @@ https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-11.0#tasks-to-
 https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0#tasks-to-do-in-the-migration
 
 Not every task applies in our case, but it might be good for you to read it.
-Here's a list of things taken from those lists, that apply for this project:
+Here's a list of things taken from those lists that apply for this project:
 
 - Bump module version to `12.0.1.0.0`
 
