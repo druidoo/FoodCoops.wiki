@@ -101,9 +101,9 @@ You can also check Python 3 compatibility and conversions guide by Odoo: https:/
 
 - Replace string selectors in XML by name (if possible) or other attribute selector or even another equivalent path/reference. For example, change `<group string="x" position="after">` by `<group name="x" position="after">`
 
-- Remove <data> and </data> in xml files if there isn't an explicit `noupdate="1"`
+- Remove `<data>` and `</data>` in xml files if there isn't an explicit `noupdate="1"`
 
-- Replace the <openerp>/</openerp> tags in xml files by <odoo>/</odoo>.
+- Replace the `<openerp>`/`</openerp>` tags in xml files by `<odoo>`/`</odoo>`.
 
 - Remove `@api.one`. It's been deprecated. Replace it with an implicit `@api.multi` and `for rec in self:`.
 
