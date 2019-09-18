@@ -7,19 +7,29 @@ To do this we use the OCA approach. We'll do something similar to what's describ
 
 ## Technical method to migrate a module from "9.0" to "12.0" branch
 
+* `$MODULEDIR`: the module folder on 9.0 branch (ie: intercoop_addons)
 * `$MODULE`: the name of the module you want to migrate
 
 So, first we'll copy the commit history from the 9.0 branch to 12.0
 
+1. Clone repository (if you haven't already)
 ```
 $ git clone https://github.com/druidoo/FoodCoops -b 12.0
+```
+
+2. Create branch for the migration of our module
+```
 $ git checkout -b 12.0-mig-$MODULE origin/12.0
-$ git format-patch --keep-subject --stdout origin/12.0..origin/9.0 -- $MODULE | git am -3 --keep
+```
+
+3. Copy commit history of this module in our new branch
+```
+$ git format-patch --keep-subject --stdout origin/12.0..origin/9.0 -- $MODULEDIR/$MODULE | git am -3 --keep
 ```
 
 **Troubleshooting**
 
-If the module is not on the root of the repository, replace $MODULE with the full path
+If there are conflicts when applying the patches, most of the times we want to prioritize them by order.. giving more priority to the more recent commit. We want to keep the commit history, but we don't want to spend much time on it.
 
 Sometimes, when performing these operations, the process can hang due to conflicts on the patches being applied. One of the possible problems is because a patch removes entirely a file and git am is not able to resolve this. It ends with a message error: ...: patch does not apply.
 
