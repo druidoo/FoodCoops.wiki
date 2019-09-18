@@ -77,13 +77,12 @@ Here's a list of things taken from those lists that apply for this project:
    'category': 'Point Of Sale',
    'summary': 'Point of Sale - Total of transactions and Orders Quantity',
    'author': 'Druidoo',
-   'website': 'https://www.druidoo.io',
+   'website': 'https://cooplalouve.fr/',
    'depends': [
        'base',
    ],
    'data': [
    ],
-   'installable': True,
    'license': 'AGPL-3',
 ```
 
