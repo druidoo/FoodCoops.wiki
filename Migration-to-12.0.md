@@ -12,17 +12,26 @@ To do this we use the OCA approach. We'll do something similar to what's describ
 
 So, first we'll copy the commit history from the 9.0 branch to 12.0
 
-1. Clone repository (if you haven't already)
+1. Clone repository (if you haven't already, this step can be avoided)
 ```
-$ git clone https://github.com/druidoo/FoodCoops -b 12.0
+$ git clone git@github.com:druidoo/FoodCoops.git
+$ cd FoodCoops
 ```
 
-2. Create branch for the migration of our module
+2. Update local 9.0 branch to match dev branch at AwesomeFoodcoops (do it always before migrating a module)
+```
+$ git remote add foodcoops git@github.com:AwesomeFoodCoops/odoo-production.git
+$ git fetch foodcoops
+$ git checkout 9.0
+$ git reset --hard foodcoops/dev
+```
+
+3. Create branch for the migration of our module
 ```
 $ git checkout -b 12.0-mig-$MODULE origin/12.0
 ```
 
-3. Copy commit history of this module in our new branch
+4. Copy commit history of this module in our new branch
 ```
 $ git format-patch --keep-subject --stdout origin/12.0..origin/9.0 -- $MODULEDIR/$MODULE | git am -3 --keep
 ```
